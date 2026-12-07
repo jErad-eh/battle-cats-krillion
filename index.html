@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Battle Cats Krillion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="background"></div>
+
+<div id="questionScreen">
+
+    <h1>Battle Cats Krillion</h1>
+
+    <h2 id="question"></h2>
+
+    <p id="timer">Time Left: 30</p>
+
+    <input
+        id="answerBox"
+        type="text"
+        placeholder="Type answer">
+
+    <br><br>
+
+    <button onclick="submitAnswer()">
+        Submit
+    </button>
+
+    <p id="progress"></p>
+
+</div>
+
+<div id="resultScreen">
+
+    <h2 id="shownAnswer"></h2>
+
+    <h1 id="shownRarity"></h1>
+
+    <h2 id="shownPoints"></h2>
+
+</div>
+
+<div id="descentScreen">
+
+    <div id="viewport">
+
+        <img
+        id="shaft"
+        src="shaft.png">
+
+        <img
+        id="cat"
+        src="cat.png">
+
+    </div>
+
+</div>
+<div id="suggestionScreen">
+
+    <h2>Did you mean:</h2>
+
+    <h1 id="suggestedAnswer"></h1>
+
+    <button onclick="acceptSuggestion()">
+        Yes
+    </button>
+
+    <button onclick="rejectSuggestion()">
+        No
+    </button>
+
+</div>
+
+<div id="endScreen">
+
+    <h1>Run Complete</h1>
+
+    <h2 id="finalScore"></h2>
+
+    <h2 id="finalDepth"></h2>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+body{
+
+    margin:0;
+
+    font-family:Arial;
+
+    text-align:center;
+
+    color:white;
+
+    overflow:hidden;
+}
+
+#background{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:url("background.png");
+
+    background-repeat:no-repeat;
+
+    background-position:center;
+
+    background-size:contain;
+
+    z-index:-1;
+}
+
+#questionScreen{
+
+    display:block;
+
+    margin-top:100px;
+}
+
+#resultScreen{
+
+    display:none;
+
+    margin-top:150px;
+}
+
+#descentScreen{
+
+    display:none;
+}
+
+#endScreen{
+
+    display:none;
+
+    margin-top:150px;
+}
+
+#viewport{
+
+    position:relative;
+
+    width:400px;
+
+    height:100vh;
+
+    margin:auto;
+
+    overflow:hidden;
+}
+
+#shaft{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:350px;
+
+    top:0;
+}
+
+#cat{
+
+    position:absolute;
+
+    width:90px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    top:250px;
+
+    z-index:5;
+}
+
+input{
+
+    width:300px;
+
+    padding:10px;
+
+    font-size:18px;
+}
+
+button{
+
+    padding:10px 20px;
+
+    font-size:18px;
+}
+
+#shownRarity{
+
+    font-size:48px;
+}
+#suggestionScreen{
+
+    display:none;
+
+    margin-top:150px;
+}
