@@ -402,42 +402,7 @@ answers:{
 
 }
 },
-{
-question:"name a gamatoto helper of rank 'lackey'",
-answers:{
 
-"Tig":60,
-"Petey":10,
-"Bill":10,
-"Baxter":85,
-"Jann":60,
-"Ian":10,
-"Sally":10,
-"Alvin":10,
-"Ursula":85,
-"Lee":10,
-"Henry":10,
-"Jonny":10,
-"Axel":60,
-"Sid":30,
-"Peggy":60,
-"Ilsa":30,
-"Ellen":30,
-"Butch":60,
-"Max":10,
-"Orville":100,
-"Howie":60,
-"Clara":10,
-"Maria":30,
-"Kumiko":60,
-"Chichi":85,
-"Jay":10,
-"Bjorn":10,
-"Iris":30,
-"Hiram":100,
-"Zip":60,
-}
-},
 {
 question:"name a gamatoto helper of rank 'lackey'",
 answers:{
