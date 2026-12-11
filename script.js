@@ -9,7 +9,7 @@ answers:{
 "super Rare Catseye":60,
 "Uber Rare Catseye":85,
 "Legend Catseye":100,
-}}
+}},
 {
 question:"name an enemy in cubist crimes",
 answers:{
@@ -19,7 +19,7 @@ answers:{
 "Those Guys":60,
 "B.B.Bunny":100,
 "Brollow":10,
-}}
+}},
 {
 question:"name a trait that does not appear in Frontier Shrine",
 answers:{
@@ -38,7 +38,7 @@ answers:{
 "sage":10,
 "witch":10,
 "eva":10,
-}}
+}},
 {
 question:"name a stage in 'Teacher! It's Spring'",
 answers:{
@@ -51,7 +51,7 @@ answers:{
 "I L U":10,
 "Let's Start Over":30,
 
-}}
+}},
 
 
 {
