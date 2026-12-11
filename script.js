@@ -20,7 +20,7 @@ answers:{
 "B.B.Bunny":100,
 "Brollow":10,
 }}
-
+{
 question:"name a trait that does not appear in Frontier Shrine",
 answers:{
 "relic":10,
@@ -39,7 +39,7 @@ answers:{
 "witch":10,
 "eva":10,
 }}
-
+{
 question:"name a stage in 'Teacher! It's Spring'",
 answers:{
 "Cat School Musical":60,
