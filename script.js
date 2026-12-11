@@ -2,6 +2,59 @@ let pendingSuggestion = null;
 const ALL_QUESTIONS = [
 
 {
+question:"what is something cat shrine will give you if you donate 3 million xp",
+answers:{
+"Special Catseye":30,
+"Rare Catseye":10,
+"super Rare Catseye":60,
+"Uber Rare Catseye":85,
+"Legend Catseye":100,
+}}
+{
+question:"name an enemy in cubist crimes",
+answers:{
+"Squire Rel":30,
+"Doge":10,
+"Snache":85,
+"Those Guys":60,
+"B.B.Bunny":100,
+"Brollow":10,
+}}
+
+question:"name a trait that does not appear in Frontier Shrine",
+answers:{
+"relic":10,
+"aku":10,
+"alien":60,
+"starred alien":30,
+"unstarred alien":60,
+"traitless":85,
+"zombie":60,
+"angel":30,
+"metal":10,
+"floating":100,
+"behemoth":10,
+"colossus":10,
+"sage":10,
+"witch":10,
+"eva":10,
+}}
+
+question:"name a stage in 'Teacher! It's Spring'",
+answers:{
+"Cat School Musical":60,
+"I can feel it":10,
+"The Catbook":85,
+"P.S Cat Loves You":100,
+"100 Cat Dates":60,
+"Lament":30,
+"I L U":10,
+"Let's Start Over":30,
+
+}}
+
+
+{
 question:"Name a cat with massive damage to blacks",
 answers:{
 "Sanada Yukimura":10,
