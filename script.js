@@ -1,6 +1,50 @@
 let pendingSuggestion = null;
 const ALL_QUESTIONS = [
+{
+question:"name an ability orb type",
+answers:{
+"Mini-Deathsurge" :30,
+"Resist Waves" :10,
+"Cash Back" :60,
+"Resist Knockback" :10,
+"Boost Stories of Legend" :85,
+"Colossus Slayer" :85,
+"Cat Cannon Charge" :100,
+"Resist Toxic" :60,
+"Dodge Attack" :30,
+"Resist Slow" :30,
+"Resist Curse" :30,
+"Boost Uncanny Legends" :85,
+"Single Surge Counter" :100,
+"Berserker" :85,
+"Shortened Cooldown" :60,
+"Resist Freeze" :10,
+"Resist Weaken" :10,
+"Cost Down" :30,
+"Resist Surges" :30,
+"First Bounty Up" :60,
+"Resists Explosions" :10,
 
+}
+},
+
+{
+question:"name a cat added involved in a new catcombo in update 9.0",
+answers:{
+"Relentless Gladios" :85,
+"Li'l Tank Cat" :60,
+"Myrcia" :60,
+"Reindeer Fish Cat" :100,
+"Koi Cat" :30,
+"Lasvoss" :10,
+"Li'l Nyandam" :10,
+"Killer Cat" :10,
+"Narita Kaihime" :60,
+"Red Riding Mina" :30,
+"Moneko" :30,
+
+}
+},
 {
 question:"what is something cat shrine will give you if you donate 3 million xp",
 answers:{
