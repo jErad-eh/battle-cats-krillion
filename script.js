@@ -228,7 +228,7 @@ answers:{
 "Tsubo" :100,
 "Wafer Cat XL" :10,
 "Walpurgisnacht" :30,
-"White Wind" :80,
+"White Wind" :85,
 "Zangief" :60,
 "Zeruel":85,
 }
