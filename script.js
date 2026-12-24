@@ -1,5 +1,6 @@
 let pendingSuggestion = null;
 const ALL_QUESTIONS = [
+
 {
 question:"name an ability orb type",
 answers:{
@@ -27,6 +28,23 @@ answers:{
 
 }
 },
+{
+question:"name a uber u can get |first form only| from the River City Clash Capsules Dark Team",
+answers:{
+"Maeda Keiji" :30,
+"Vars" :10,
+"Kuu" :10,
+"Balaluga" :30,
+"Akira" :85,
+"Splendid Ganesha" :85,
+"Issun Boshi" :100,
+"Tekachi" :60,
+"Dynasaurus Cat" :30,
+"Ryuichi" :10,
+
+}
+},
+
 
 {
 question:"name a cat added involved in a new catcombo in update 9.0",
@@ -42,6 +60,17 @@ answers:{
 "Narita Kaihime" :60,
 "Red Riding Mina" :30,
 "Moneko" :30,
+
+}
+},
+
+{
+question:"name an enemy that is buffed to above 999% in the eighteenth stage in Pt. 1: A Decade of Memories.",
+answers:{
+"Ginger Snache" :85,
+"Sir Seal" :60,
+"One Horn" :60,
+"Evil Emperor Nyandam" :100,
 
 }
 },
@@ -64,25 +93,7 @@ answers:{
 "B.B.Bunny":100,
 "Brollow":10,
 }},
-{
-question:"name a trait that does not appear in Frontier Shrine",
-answers:{
-"relic":10,
-"aku":10,
-"alien":60,
-"starred alien":30,
-"unstarred alien":60,
-"traitless":85,
-"zombie":60,
-"angel":30,
-"metal":10,
-"floating":100,
-"behemoth":10,
-"colossus":10,
-"sage":10,
-"witch":10,
-"eva":10,
-}},
+
 {
 question:"name a stage in 'Teacher! It's Spring'",
 answers:{
@@ -431,7 +442,7 @@ answers:{
 }
 },
 {
-question:"name a collaboration event (just the name will do)",
+question:"name a collaboration event |just the name will do|",
 answers:{
 "Million Arthur":100,
 "Dragon Poker":85,
@@ -635,9 +646,61 @@ answers:{
 },
     
 ];
+// =====================================
+// ONE-ATTEMPT QUESTIONS
+// =====================================
+// Players only get ONE guess.
+// Wrong answers immediately count as MISS.
+// Correct answers award their usual points.
 
-let questions =
-shuffle([...ALL_QUESTIONS]).slice(0,7);
+const ONE_ATTEMPT_QUESTIONS = [
+
+    {
+        {
+question:"name a trait that does not appear in Frontier Shrine |1 attempt only|",
+answers:{
+"relic":10,
+"aku":10,
+"alien":60,
+"starred alien":30,
+"unstarred alien":60,
+"traitless":85,
+"zombie":60,
+"angel":30,
+"metal":10,
+"floating":100,
+"behemoth":10,
+"colossus":10,
+"sage":10,
+"witch":10,
+"eva":10,
+}},
+        }
+    },
+
+ {
+question:"name a trait that appears in the final stage of Sauna of Paradise |1 attempt only|",
+answers:{
+"red":30,
+"traitless":85,
+"zombie":60,
+"floating":100,
+}},
+
+];
+let questions = shuffle([
+
+    ...ALL_QUESTIONS.map(q => ({
+        ...q,
+        oneAttempt: false
+    })),
+
+    ...ONE_ATTEMPT_QUESTIONS.map(q => ({
+        ...q,
+        oneAttempt: true
+    }))
+
+]).slice(0,7);
 
 let currentQuestion = 0;
 
@@ -749,7 +812,15 @@ return 0;
 
 function submitForcedMiss(){
 
-showResult("No Answer",0);
+    clearInterval(timer);
+
+    pendingSuggestion = null;
+
+    document
+    .getElementById("suggestionScreen")
+    .style.display = "none";
+
+    showResult("No Answer",0);
 }
 
 function levenshtein(a, b) {
@@ -817,11 +888,44 @@ function submitAnswer(){
     .toLowerCase()
     .trim();
 
+    let question =
+    questions[currentQuestion];
+
+    // Ignore empty submissions
+    if(answer === ""){
+        return;
+    }
+
+    let points =
+    question.answers[answer];
+
+    // =====================================
+    // ONE-ATTEMPT QUESTION
+    // =====================================
+
+    if(question.oneAttempt){
+
+        clearInterval(timer);
+
+        if(points != null){
+
+            processAnswer(answer);
+
+        } else {
+
+            showResult("Wrong Answer",0);
+
+        }
+
+        return;
+    }
+
+    // =====================================
+    // NORMAL QUESTION
+    // =====================================
+
     let allAnswers =
-    Object.keys(
-        questions[currentQuestion]
-        .answers
-    );
+    Object.keys(question.answers);
 
     let closest = null;
     let bestScore = 0;
@@ -841,10 +945,6 @@ function submitAnswer(){
         }
     }
 
-    let points =
-    questions[currentQuestion]
-    .answers[answer];
-
     if(points != null){
 
         processAnswer(answer);
@@ -858,30 +958,24 @@ function submitAnswer(){
         closest;
 
         document
-        .getElementById(
-        "questionScreen")
-        .style.display =
-        "none";
+        .getElementById("questionScreen")
+        .style.display = "none";
 
         document
-        .getElementById(
-        "suggestionScreen")
-        .style.display =
-        "block";
+        .getElementById("suggestionScreen")
+        .style.display = "block";
 
         document
-        .getElementById(
-        "suggestedAnswer")
-        .innerText =
-        closest;
+        .getElementById("suggestedAnswer")
+        .innerText = closest;
 
         return;
     }
 
     document
-    .getElementById(
-    "answerBox")
+    .getElementById("answerBox")
     .value = "";
+   
 }
 function acceptSuggestion(){
 
