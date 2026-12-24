@@ -880,7 +880,6 @@ function similarity(a,b){
 }
 function submitAnswer(){
 
-   function submitAnswer(){
 
     let answer =
     document.getElementById("answerBox")
@@ -963,7 +962,6 @@ function submitAnswer(){
 
 function rejectSuggestion(){
 
-   function rejectSuggestion(){
 
     document.getElementById("suggestionScreen")
     .style.display = "none";
