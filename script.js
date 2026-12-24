@@ -656,7 +656,7 @@ answers:{
 const ONE_ATTEMPT_QUESTIONS = [
 
     {
-        {
+        
 question:"name a trait that does not appear in Frontier Shrine |1 attempt only|",
 answers:{
 "relic":10,
@@ -675,8 +675,7 @@ answers:{
 "witch":10,
 "eva":10,
 }},
-        }
-    },
+        
 
  {
 question:"name a trait that appears in the final stage of Sauna of Paradise |1 attempt only|",
@@ -881,103 +880,75 @@ function similarity(a,b){
 }
 function submitAnswer(){
 
+   function submitAnswer(){
+
     let answer =
-    document
-    .getElementById("answerBox")
-    .value
-    .toLowerCase()
-    .trim();
+    document.getElementById("answerBox")
+    .value.toLowerCase().trim();
 
-    let question =
-    questions[currentQuestion];
+    if(answer === "") return;
 
-    // Ignore empty submissions
-    if(answer === ""){
+    let question = questions[currentQuestion];
+
+    let allAnswers = Object.keys(question.answers);
+
+    let matchedAnswer = allAnswers.find(
+        key => key.toLowerCase().trim() === answer
+    );
+
+    // Correct answer
+    if(matchedAnswer !== undefined){
+
+        processAnswer(matchedAnswer);
         return;
     }
 
-    let points =
-    question.answers[answer];
-
-    // =====================================
-    // ONE-ATTEMPT QUESTION
-    // =====================================
-
-    if(question.oneAttempt){
-
-        clearInterval(timer);
-
-        if(points != null){
-
-            processAnswer(answer);
-
-        } else {
-
-            showResult("Wrong Answer",0);
-
-        }
-
-        return;
-    }
-
-    // =====================================
-    // NORMAL QUESTION
-    // =====================================
-
-    let allAnswers =
-    Object.keys(question.answers);
-
+    // Find closest answer
     let closest = null;
     let bestScore = 0;
 
     for(let item of allAnswers){
 
-        let score =
-        similarity(
+        let score = similarity(
             answer,
-            item.toLowerCase()
+            item.toLowerCase().trim()
         );
 
         if(score > bestScore){
-
             bestScore = score;
             closest = item;
         }
     }
 
-    if(points != null){
-
-        processAnswer(answer);
-
-        return;
-    }
-
+    // Autocorrect suggestion
     if(bestScore >= 0.80){
 
-        pendingSuggestion =
-        closest;
+        pendingSuggestion = closest;
 
-        document
-        .getElementById("questionScreen")
+        document.getElementById("questionScreen")
         .style.display = "none";
 
-        document
-        .getElementById("suggestionScreen")
+        document.getElementById("suggestionScreen")
         .style.display = "block";
 
-        document
-        .getElementById("suggestedAnswer")
+        document.getElementById("suggestedAnswer")
         .innerText = closest;
 
         return;
     }
 
-    document
-    .getElementById("answerBox")
+    // Wrong answer on one-attempt question
+    if(question.oneAttempt){
+
+        clearInterval(timer);
+        showResult("Wrong Answer",0);
+        return;
+    }
+
+    // Normal question: try again
+    document.getElementById("answerBox")
     .value = "";
-   
-}
-function acceptSuggestion(){
+}function acceptSuggestion(){
 
     document
     .getElementById(
@@ -992,17 +963,29 @@ function acceptSuggestion(){
 
 function rejectSuggestion(){
 
-    document
-    .getElementById(
-    "suggestionScreen")
-    .style.display =
-    "none";
+   function rejectSuggestion(){
 
-    document
-    .getElementById(
-    "questionScreen")
-    .style.display =
-    "block";
+    document.getElementById("suggestionScreen")
+    .style.display = "none";
+
+    pendingSuggestion = null;
+
+    // One-attempt question: rejection means MISS
+    if(questions[currentQuestion].oneAttempt){
+
+        clearInterval(timer);
+
+        showResult("Wrong Answer",0);
+
+        return;
+    }
+
+    // Normal question: allow another guess
+    document.getElementById("questionScreen")
+    .style.display = "block";
+
+    document.getElementById("answerBox")
+    .value = "";
 }
 
 function showResult(answer,points){
